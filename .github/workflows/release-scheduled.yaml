@@ -25,12 +25,12 @@ on:
 jobs:
   simple-checks:
     name: Simple Checks
-    uses: hagak/containers/.github/workflows/simple-checks.yaml@8ab21cea4eebcf2d7e329451cf0100123cf8db7b # main
+    uses: hagak/containers/.github/workflows/simple-checks.yaml@26df0508f40ddf1efa24fce401d3e3ad425c870d # main
 
   build-images:
     name: Build Images
     needs: simple-checks
-    uses: hagak/containers/.github/workflows/build-images.yaml@8ab21cea4eebcf2d7e329451cf0100123cf8db7b # main
+    uses: hagak/containers/.github/workflows/build-images.yaml@26df0508f40ddf1efa24fce401d3e3ad425c870d # main
     secrets: inherit
     permissions:
       contents: read
