@@ -17,16 +17,16 @@ on:
 
 jobs:
   simple-checks:
-    uses: hagak/containers/.github/workflows/simple-checks.yaml@8ab21cea4eebcf2d7e329451cf0100123cf8db7b # main
+    uses: hagak/containers/.github/workflows/simple-checks.yaml@26df0508f40ddf1efa24fce401d3e3ad425c870d # main
 
   get-changed-images:
     needs: ["simple-checks"]
-    uses: hagak/containers/.github/workflows/get-changed-images.yaml@8ab21cea4eebcf2d7e329451cf0100123cf8db7b # main
+    uses: hagak/containers/.github/workflows/get-changed-images.yaml@26df0508f40ddf1efa24fce401d3e3ad425c870d # main
 
   build-images:
     needs: ["simple-checks", "get-changed-images"]
     if: ${{ needs.get-changed-images.outputs.addedOrModified == 'true' }}
-    uses: hagak/containers/.github/workflows/build-images.yaml@8ab21cea4eebcf2d7e329451cf0100123cf8db7b # main
+    uses: hagak/containers/.github/workflows/build-images.yaml@26df0508f40ddf1efa24fce401d3e3ad425c870d # main
     secrets: inherit
     permissions:
       contents: read
